@@ -1,8 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    { "source": "/beta", "destination": "/beta/index.html" },
-    { "source": "/beta/", "destination": "/beta/index.html" }
+  "redirects": [
+    { "source": "/beta", "destination": "/", "permanent": false },
+    { "source": "/beta/:path*", "destination": "/", "permanent": false },
+    { "source": "/v1_chat_interativo_v2.html", "destination": "/", "permanent": false },
+    { "source": "/preview-hero-abraco.html", "destination": "/", "permanent": false },
+    { "source": "/preview-consent-modal.html", "destination": "/", "permanent": false }
   ],
   "headers": [
     {
