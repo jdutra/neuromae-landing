@@ -120,7 +120,7 @@ const items: FaqItem[] = [
     a: (
       <>
         A NeuroMãe é fundada por <strong>Tatiana Junco</strong>, mãe atípica, psicopedagoga em formação e pós-graduada em neurociência comportamental. O projeto nasceu da experiência pessoal dela — e da percepção de que mães atípicas que não têm rede ou condições financeiras precisavam de um lugar seguro. Você pode acompanhar tudo no Instagram{" "}
-        <HelpLink href="https://instagram.com/neuromaeia">@neuromaeia</HelpLink>.
+        <HelpLink href="https://instagram.com/neuromae_">@neuromae_</HelpLink>.
       </>
     ),
   },
@@ -182,12 +182,12 @@ export function FAQ() {
         <p className="mt-7 text-center text-[15px] text-muted">
           Outras dúvidas? Manda direto no Instagram{" "}
           <a
-            href="https://instagram.com/neuromaeia"
+            href="https://instagram.com/neuromae_"
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold text-olive-2 underline decoration-olive-2/30 underline-offset-2 hover:decoration-olive-2"
           >
-            @neuromaeia
+            @neuromae_
           </a>{" "}
           ou começa o teste e pergunta para a própria GABA.
         </p>

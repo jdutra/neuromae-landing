@@ -2,59 +2,53 @@
 
 ## O que é este projeto
 
-Landing page (site de apresentação e captura) da **GABAIA by NeuroMãe** — assistente de IA via WhatsApp para mães atípicas (TDAH, TEA, dificuldades de aprendizagem).
+Site público da **NeuroMãe** (`neuromae.com`) e da **GABA** — assistente de IA via WhatsApp para mães atípicas (TDAH, TEA, dificuldades de aprendizagem).
 
-> **GABAIA** é o nome do produto (a assistente). **NeuroMãe** é a empresa-mãe. O header da landing exibe os dois.
+> **GABA** é o nome único do produto (o nome "GABAIA" foi descartado em 26/05/2026 — não usar). **NeuroMãe** é a empresa-mãe.
 
-Este repo é **somente a landing pública**. O bot WhatsApp, banco de dados, integração com Mercado Pago e lógica de conversa ficam em um repo separado (`jdutra/neuromae`, read-only para este time).
+Este repo é **somente o site público**. O bot WhatsApp, banco de dados, pagamentos e lógica de conversa ficam no repo `jdutra/neuromae` (read-only para este time). O app logado da GABA fica no repo `neuromae-app`.
 
-## Stack
+> ⚠️ **Atualizado em 14/12/2026.** Versões anteriores deste guia descreviam uma landing em React/Vite. **Isso não é o que o site serve.** Confie nesta seção e verifique o `index.html` antes de editar.
 
-- **React 18** + **TypeScript**
-- **Vite 6** (build + dev server)
-- **Tailwind CSS 3** (estilização — paleta semântica em `tailwind.config.js`: `cream`, `latte`, `olive`, `terracotta`, `brown`, etc.)
-- **Playfair Display** (serifa, headings) + **Inter** (sans, corpo) — via Google Fonts no `index.html`
-- **Remotion 4** (preservado em `src/remotion/`, mas não usado na landing atual; acessível via `npm run remotion` para gerar vídeos quando precisar)
-- **lucide-react** (ícones — disponível mas não usado no design atual)
+## Como o site funciona de verdade (runtime)
 
-## Estrutura
+- **HTML estático puro.** Cada página é um arquivo HTML autocontido, com CSS e (quando há) JS vanilla embutidos. Não há bundle React carregado no browser.
+- **`/index.html`** (raiz) → **holding page** de pré-lançamento (lista de espera via WhatsApp +55 41 3797-9827, Smart Sale ZAP). Indexável.
+- **`/public/beta/index.html`** → landing antiga do produto, servida em `/beta`, com `noindex`. **Atenção:** é pública por link e ainda anuncia preço (R$ 39,90) e o número de produção do bot (+55 43 3196-0156) — destino da página em decisão (ver bússola, `estado-atual.md` 14/12/2026).
+- **`/public/termos-de-uso/`, `/public/politica-de-privacidade/`, `/public/politica-de-cookies/`** → páginas legais em HTML, com estilo compartilhado em `/public/legal/legal.css`.
+- **`/public/legal/cookies.js` + `cookies.css`** → banner LGPD e carregamento condicional de GA4/Meta Pixel. **Hoje nenhuma página carrega esses arquivos**; para o banner funcionar é preciso incluir `<link rel="stylesheet" href="/legal/cookies.css">` e `<script defer src="/legal/cookies.js"></script>` no `<head>` de cada página. Os IDs de GA4/Pixel estão vazios (desativados).
+- **Analytics:** Plausible (`data-domain="neuromae.com"`), sem cookies.
+- **`vercel.json`** → rewrite de `/beta` e header `X-Robots-Tag: noindex, nofollow` para `/beta/*`.
+- **Tudo em `/public` é publicado.** Não deixe arquivos de teste, backups ou previews ali.
+
+### O que NÃO é usado pelo site
+
+- **`src/`** (React 18 + TypeScript + Tailwind) — migração para React nunca concluída. O `index.html` não carrega `src/main.tsx`; editar `src/components/*.tsx` **não muda nada** no que o usuário vê. `npm run build` compila, mas o bundle não é referenciado.
+- **`src/remotion/`** — composições de vídeo (Remotion 4), só para gerar vídeos via `npm run remotion`.
+- HTMLs de preview e backup na raiz (`preview-*.html`, `*.bak.html`, `v1_chat_interativo*.html`, `index.holding-anterior.bak.html`) — rascunhos, não servidos (exceto as cópias que estão em `/public`).
+
+## Estrutura relevante
 
 ```
-src/
-  App.tsx                ← composição das seções da landing
-  main.tsx               ← entrypoint Vite
-  index.css              ← Tailwind base + body com gradiente cream
-  lib/
-    links.ts             ← constante WA_LINK (link único do WhatsApp)
-  components/
-    Nav.tsx              ← header sticky com brand "GABAIA / by NeuroMãe"
-    Hero.tsx             ← acima da dobra: h1 + 2 CTAs + phone-card de mockup
-    Produto.tsx          ← 3 cards numerados (01/02/03)
-    Funciona.tsx         ← 4 momentos: Acolhe / Escuta / Organiza / Orienta
-    Seguranca.tsx        ← trust-box com tags + preço "7 dias gratuitos"
-    Final.tsx            ← CTA final + footer
-    MobileSticky.tsx     ← CTA fixo no rodapé em mobile
-  remotion/              ← composições Remotion (preservado para uso futuro)
-  assets/                ← (vazio — adicione ilustrações aqui se necessário)
+index.html                     ← holding (página servida em /)
+vercel.json                    ← rewrite /beta + noindex
 public/
-  favicon.svg
-  logoNM.jpeg
-  avatar-cafe.svg        ← brand icon + watermark hero + card "Orienta"
-  avatar-acolhe.svg      ← watermark card "Acolhe"
-  avatar-escuta.svg      ← watermark card "Escuta"
-  avatar-organiza.svg    ← watermark card "Organiza"
-index.html               ← shell HTML do Vite (title, meta, fonts)
+  beta/index.html              ← landing antiga (/beta, noindex)
+  termos-de-uso/index.html     ← Termos v1.0
+  politica-de-privacidade/     ← Privacidade v1.0
+  politica-de-cookies/         ← Política de Cookies
+  legal/legal.css              ← estilo das páginas legais
+  legal/cookies.js|css         ← banner LGPD (não carregado hoje)
+  *.png|svg|jpg|mp4            ← imagens, logos, mascote, vídeos
+docs/                          ← estratégia, copy, prompts da GABA (não publicado)
+src/                           ← React não usado (ver acima)
 ```
 
 ## Comandos
 
-```bash
-npm install         # uma vez
-npm run dev         # dev server (Vite, http://localhost:5173)
-npm run build       # build de produção (tsc + vite build → dist/)
-npm run preview     # servir o build localmente
-npm run remotion    # abrir Remotion Studio (edição de composições de vídeo)
-```
+Não há build necessário para o site: os HTMLs são servidos como estão. Para ver localmente, sirva a pasta por HTTP (ex.: `npx serve .` ou `python3 -m http.server`) e abra `/` e `/beta/` (as páginas em `/public` ficam na raiz do deploy da Vercel).
+
+Os scripts do `package.json` (`npm run dev`, `build`, `preview`) referem-se ao código React não usado; `npm run remotion` abre o Remotion Studio.
 
 ## Regras do produto
 
@@ -70,7 +64,7 @@ O repo `jdutra/neuromae` contém:
 
 - Edge Functions do Supabase (bot WhatsApp, PDF de consulta, check-ins diários, etc.)
 - Migrations do Postgres
-- Integração com Z-API, Codex, Mercado Pago
+- Integração com WhatsApp Cloud API (Meta) — Z-API era só ambiente de desenvolvimento —, Codex, Mercado Pago
 
 Você tem **acesso de leitura** a ele apenas pra consulta/entendimento. Qualquer mudança de backend precisa ser proposta por PR lá — mas isso NÃO é escopo deste projeto (a landing).
 
@@ -192,7 +186,7 @@ Assim que você der `git push -u origin <branch>`:
 
 ## Deploy
 
-**Vercel** está conectado via GitHub App nativa (sem `vercel.json`):
+**Vercel** está conectado via GitHub App nativa (há um `vercel.json` para a rota `/beta`):
 
 - **Production:** push em `main` → deploy automático
 - **Preview:** push em qualquer branch → preview URL automático

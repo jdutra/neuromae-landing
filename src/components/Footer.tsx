@@ -58,11 +58,11 @@ export function Footer() {
 
             <div className="flex items-center justify-center gap-4">
               <a
-                href="https://instagram.com/neuromaeia"
+                href="https://instagram.com/neuromae_"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="@neuromaeia no Instagram"
-                title="@neuromaeia no Instagram"
+                aria-label="@neuromae_ no Instagram"
+                title="@neuromae_ no Instagram"
                 className="inline-flex items-center justify-center opacity-90 transition hover:opacity-100"
                 style={{ color: "#C9B7A6" }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "#FFF8F1")}
@@ -153,7 +153,7 @@ export function Footer() {
         <div className="mt-7 flex flex-col items-center gap-3 text-center md:flex-row md:items-center md:justify-between md:text-left">
           <div className="flex flex-col items-center gap-1 md:items-start">
             <a
-              href="https://instagram.com/neuromaeia"
+              href="https://instagram.com/neuromae_"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="NeuroMãe"

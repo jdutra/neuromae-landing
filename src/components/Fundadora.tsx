@@ -121,12 +121,12 @@ export function Fundadora() {
                 psicopedagoga em formação · pós-graduada em neurociência comportamental
               </span>
               <a
-                href="https://instagram.com/neuromaeia"
+                href="https://instagram.com/neuromae_"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-1 inline-flex items-center gap-1 rounded-full border border-olive/20 bg-olive/10 px-3 py-1 text-[12px] font-extrabold text-olive-2"
               >
-                @neuromaeia <span aria-hidden="true">↗</span>
+                @neuromae_ <span aria-hidden="true">↗</span>
               </a>
             </div>
           </aside>

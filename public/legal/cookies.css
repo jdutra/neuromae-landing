@@ -1,0 +1,336 @@
+/* NeuroMãe — banner e modal de consentimento de cookies (LGPD)
+   Estilo discreto na paleta da marca, com suporte a dark mode. */
+
+:root {
+  --ck-cream:        #F3ECE3;
+  --ck-cream-2:      #FFF8F1;
+  --ck-ink:          #40352E;
+  --ck-brown:        #5F4B3E;
+  --ck-muted:        #77675B;
+  --ck-soft:         #8F8176;
+  --ck-line:         rgba(95, 75, 62, 0.14);
+  --ck-line-strong:  rgba(95, 75, 62, 0.32);
+  --ck-olive:        #667254;
+  --ck-olive-2:      #586348;
+  --ck-terracotta:   #B87967;
+  --ck-shadow:       0 20px 60px rgba(64, 53, 46, 0.22), 0 4px 16px rgba(64, 53, 46, 0.10);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ck-cream:        #2A211B;
+    --ck-cream-2:      #1F1813;
+    --ck-ink:          #EBDDCF;
+    --ck-brown:        #C9B7A6;
+    --ck-muted:        #A99B8F;
+    --ck-soft:         #8B7E72;
+    --ck-line:         rgba(235, 221, 207, 0.10);
+    --ck-line-strong:  rgba(235, 221, 207, 0.28);
+    --ck-olive:        #8FA275;
+    --ck-olive-2:      #7E9165;
+    --ck-terracotta:   #D89B89;
+    --ck-shadow:       0 20px 60px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.30);
+  }
+}
+
+/* ===== Banner discreto no rodapé ===== */
+
+.ck-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 9000;
+  width: min(720px, calc(100% - 24px));
+  background: var(--ck-cream-2);
+  color: var(--ck-ink);
+  border: 1px solid var(--ck-line);
+  border-radius: 18px;
+  box-shadow: var(--ck-shadow);
+  padding: 18px 22px;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ck-banner.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ck-banner-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px 22px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .ck-banner {
+    bottom: 12px;
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+  .ck-banner-inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.ck-banner-text { color: var(--ck-ink); }
+.ck-banner-text strong { color: var(--ck-brown); font-weight: 600; }
+.ck-banner-text a {
+  color: var(--ck-olive-2);
+  text-decoration: underline;
+  text-decoration-color: rgba(88, 99, 72, 0.32);
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+.ck-banner-text a:hover { text-decoration-color: var(--ck-olive-2); }
+
+.ck-banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .ck-banner-actions { justify-content: stretch; }
+  .ck-banner-actions .ck-btn { flex: 1 1 auto; }
+}
+
+.ck-btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  padding: 10px 16px;
+  border-radius: 999px;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+  white-space: nowrap;
+}
+
+.ck-btn-primary {
+  background: linear-gradient(180deg, var(--ck-olive), var(--ck-olive-2));
+  color: var(--ck-cream-2);
+  box-shadow: 0 8px 18px rgba(88, 99, 72, 0.22);
+}
+.ck-btn-primary:hover { transform: translateY(-1px); }
+
+.ck-btn-secondary {
+  background: transparent;
+  color: var(--ck-brown);
+  border: 1px solid var(--ck-line-strong);
+}
+.ck-btn-secondary:hover { background: rgba(95, 75, 62, 0.06); }
+
+.ck-btn-link {
+  background: transparent;
+  color: var(--ck-muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(119, 103, 91, 0.32);
+  text-underline-offset: 2px;
+  padding: 10px 8px;
+  font-weight: 500;
+}
+.ck-btn-link:hover { color: var(--ck-brown); }
+
+/* ===== Modal de personalização ===== */
+
+.ck-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(64, 53, 46, 0.46);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.ck-modal-backdrop.is-open { display: flex; animation: ckFadeIn 220ms ease-out; }
+
+@keyframes ckFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ckScaleIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-modal-backdrop, .ck-modal { animation: none !important; transition: none !important; }
+  .ck-banner { transition: opacity 0s ease !important; }
+}
+
+.ck-modal {
+  position: relative;
+  background: var(--ck-cream-2);
+  color: var(--ck-ink);
+  border: 1px solid var(--ck-line);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 32px 80px rgba(70, 55, 44, 0.28), 0 8px 24px rgba(70, 55, 44, 0.10);
+  overflow: hidden;
+  animation: ckScaleIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.ck-modal-body { padding: 30px 32px 26px; }
+
+.ck-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ck-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease;
+}
+.ck-modal-close:hover { background: rgba(95, 75, 62, 0.08); }
+
+.ck-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(102, 114, 84, 0.10);
+  color: var(--ck-olive-2);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ck-modal h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  color: var(--ck-ink);
+  font-size: 24px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 12px 0 12px;
+}
+
+.ck-modal-desc {
+  font-size: 14.5px;
+  color: var(--ck-muted);
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.ck-modal-desc a {
+  color: var(--ck-olive-2);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(88, 99, 72, 0.32);
+  text-underline-offset: 2px;
+}
+
+.ck-cat {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 248, 241, 0.55);
+  border: 1px solid var(--ck-line);
+  transition: background 0.18s ease, border-color 0.18s ease;
+  margin-bottom: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ck-cat { background: rgba(235, 221, 207, 0.04); }
+}
+
+.ck-cat-info { flex: 1 1 auto; min-width: 0; }
+.ck-cat-title {
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ck-ink);
+  letter-spacing: -0.005em;
+}
+.ck-cat-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ck-muted);
+  line-height: 1.5;
+}
+
+/* Switch */
+.ck-switch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  margin-top: 2px;
+}
+.ck-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.ck-switch-track {
+  position: absolute;
+  inset: 0;
+  background: var(--ck-line-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.ck-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ck-cream-2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+}
+.ck-switch input:checked + .ck-switch-track { background: var(--ck-olive-2); }
+.ck-switch input:checked + .ck-switch-track::after { transform: translateX(18px); }
+.ck-switch input:disabled + .ck-switch-track { opacity: 0.6; cursor: not-allowed; }
+
+.ck-modal-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 480px) {
+  .ck-modal-footer { justify-content: stretch; }
+  .ck-modal-footer .ck-btn { flex: 1 1 auto; }
+}
+
+/* Botão pra reabrir gerenciamento (rodapé) — opcional, escondido por padrão */
+.ck-manage-trigger {
+  display: inline-block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 2px;
+  opacity: 0.8;
+  padding: 0;
+}
+.ck-manage-trigger:hover { opacity: 1; }
